@@ -1,0 +1,4 @@
+Window,Node A (warmed),Node B (control),B − A
+"Ambient, 0–120 s",7.780,13.626,5.847
+"Hand warming, 120–240 s",7.769,13.620,5.851
+"Cooling, 240–385 s",7.853,13.687,5.834

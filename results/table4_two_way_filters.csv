@@ -1,0 +1,6 @@
+Metric,"V1 min delay, all","V1 min delay, first 297 edges",V2 min delay,V2 median
+Median (ms),4.441,0.800,0.512,1.006
+Mean (ms),5.689,2.690,0.898,3.232
+RMS (ms),7.858,6.391,1.416,6.285
+Worst (ms),27.570,27.570,5.692,25.730
+Edges over 5 ms,48.8%,13.8%,2.2%,18.0%

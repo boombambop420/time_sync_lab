@@ -1,0 +1,5 @@
+Injected delay A (ms),0,2,10,20,50
+"Expected shift, A/2 (ms)",0,1,5,10,25
+Measured median shift (ms),0,1.39,5.71,10.16,25.20
+Middle half of edges (ms),−0.45 to 0.72,0.54 to 1.63,4.72 to 6.33,9.91 to 10.46,24.79 to 25.34
+Node A median best RTT (ms),6.42,8.39,16.65,26.13,56.40

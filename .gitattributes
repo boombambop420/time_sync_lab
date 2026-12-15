@@ -1,0 +1,6 @@
+# Keep raw logs and the instructor's file byte-for-byte (see data/SHA256SUMS)
+data/** -text
+analysis/instructor/** -text
+*.docx binary
+*.pdf binary
+*.png binary

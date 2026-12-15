@@ -1,0 +1,5 @@
+Rate used,1 ms budget,5 ms budget,10 ms budget
+"B − A, free running: 5.9 ppm",169 s,845 s,1691 s
+Node against pulse: 18.1 ppm,55 s,276 s,552 s
+"Node against Pi time, fastest run: 41.3 ppm",24 s,121 s,242 s
+Two nodes drifting in opposite directions at that rate: 82.6 ppm,12 s,60 s,121 s

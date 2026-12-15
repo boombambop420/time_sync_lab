@@ -1,0 +1,7 @@
+Metric,Node A,Node B
+Median size (ms),0.928,0.752
+Mean size (ms),2.442,4.981
+Largest (ms),21.805,39.621
+Mean interval (s),15.005,15.013
+Skew from median correction rate (ppm),41.3,38.5
+"Skew against the pulse, same run (ppm)",17.6,18.1

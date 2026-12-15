@@ -1,0 +1,144 @@
+== Pulse-pairing validation
+pulses dropped before the first sync: 0
+declared exclusion: holdover pulses 1619-1631, seven extra triggers on each node, which shift the numbering at different points
+raw        edges= 922  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=n/a (no shared clock)
+temp       edges= 385  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=n/a (no shared clock)
+sntp       edges=  25  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=0
+sntp_full  edges= 626  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=0
+ptp        edges= 681  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=0
+ptp_v2     edges= 632  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=0
+holdover   edges=1806  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=7/7  excluded=1619-1631  wrong-number pairs=9
+asymmetry  edges= 799  duplicate ids=0 missing ids=0  missed edges A/B=0/0  extra edges A/B=0/0  excluded=none  wrong-number pairs=0
+
+All logged RTT and offset values match the supplied twoway() to within 1 us
+
+== Network identity and firmware image per run
+raw        firmware A/B=15a33255e/15a33255e  ip A/B=None/None  boot-to-IP ms A/B=None/None
+temp       firmware A/B=15a33255e/15a33255e  ip A/B=None/None  boot-to-IP ms A/B=None/None
+sntp       firmware A/B=1fa4ffedf/1fa4ffedf  ip A/B=172.20.10.12/172.20.10.9  boot-to-IP ms A/B=1916/2016
+sntp_full  firmware A/B=1fa4ffedf/1fa4ffedf  ip A/B=172.20.10.12/172.20.10.9  boot-to-IP ms A/B=1966/1996
+ptp        firmware A/B=ac87fcdc1/ac87fcdc1  ip A/B=172.20.10.12/172.20.10.9  boot-to-IP ms A/B=1907/1937
+ptp_v2     firmware A/B=0f884be7c/0f884be7c  ip A/B=172.20.10.12/172.20.10.9  boot-to-IP ms A/B=1817/1957
+holdover   firmware A/B=ed64942df/ed64942df  ip A/B=172.20.10.12/172.20.10.9  boot-to-IP ms A/B=1957/2007
+asymmetry  firmware A/B=ed64942df/ed64942df  ip A/B=172.20.10.12/172.20.10.9  boot-to-IP ms A/B=1887/1817
+netem target 172.20.10.12 is node ['A']
+
+== A. Skew against the shared pulse (ppm)
+raw        A=  7.524  B= 13.434  B-A= 5.910
+temp       A=  7.814  B= 13.655  B-A= 5.842
+sntp_full  A= 17.596  B= 18.056  B-A= 0.460
+ptp        A= 17.372  B= 17.928  B-A= 0.556
+ptp_v2     A= 17.469  B= 18.151  B-A= 0.681
+holdover   A= 17.501  B= 18.087  B-A= 0.586
+asymmetry  A= 17.000  B= 17.622  B-A= 0.622
+baseline B-A: 5.910 ppm = 21.28 ms/hour; gained 5.447 ms in 921 s; fit residual 3.6 us rms
+per-node fit residual A=36.7 B=39.7 us rms; end points 6.9 and 12.3 ms
+baseline A: first 100 s 7.67 ppm, last 100 s 7.04 ppm
+baseline B: first 100 s 13.64 ppm, last 100 s 12.92 ppm
+  if numbering slipped by -1: B-A = 5.911 ppm
+  if numbering slipped by +1: B-A = 5.909 ppm
+Ambient, 0–120 s  7.780  13.626  5.847
+Hand warming, 120–240 s  7.769  13.620  5.851
+Cooling, 240–385 s  7.853  13.687  5.834
+change in B-A while warming: +0.004 ppm
+
+== Rate against Pi time (ppm, + means the node runs fast)
+sntp_full  A vs Pi  41.29   vs pulse  17.60   gap  23.7
+sntp_full  B vs Pi  38.53   vs pulse  18.06   gap  20.5
+ptp        A vs Pi  32.42   vs pulse  17.37   gap  15.0
+ptp        B vs Pi  33.24   vs pulse  17.93   gap  15.3
+ptp_v2     A vs Pi  35.97   vs pulse  17.47   gap  18.5
+ptp_v2     B vs Pi  37.26   vs pulse  18.15   gap  19.1
+asymmetry  B vs Pi  30.82   vs pulse  17.62   gap  13.2
+holdover   A vs Pi  29.32   vs pulse  17.50   gap  11.8
+holdover   B vs Pi  30.22   vs pulse  18.09   gap  12.1
+fastest 41.3 ppm; both nodes ran fast against the Pi in every synchronized run
+
+== B. SNTP
+A: 42 corrections, first -1.220 ms, last four [6.6, -21.8, 21.0, -2.0] ms
+B: 42 corrections, first -0.785 ms, last four [-39.6, 38.8, -30.2, 28.7] ms
+drift per 15 s at 41.3 ppm = 0.62 ms
+SNTP                                         n= 626 median=0.457 mean=2.943 rms=7.334 p95=17.423 worst=39.233 ms  over 5 ms=13.1%
+  first 540 edges                            n= 540 median=0.426 mean=1.358 rms=2.770 p95=8.836 worst=11.706 ms  over 5 ms=5.6%
+  last 86 edges                              n=  86 median=6.951 mean=12.894 rms=18.529 p95=39.231 worst=39.233 ms  over 5 ms=60.5%
+
+== C. Two-way exchange
+V1 min delay, all                            n= 681 median=4.441 mean=5.689 rms=7.858 p95=13.783 worst=27.570 ms  over 5 ms=48.8%
+V1, first 297 edges (A still synchronizing)  n= 297 median=0.800 mean=2.690 rms=6.391 p95=7.381 worst=27.570 ms  over 5 ms=13.8%
+V1, last 384 edges (A running free)          n= 384 median=7.910 mean=8.008 rms=8.828 p95=13.984 worst=14.657 ms  over 5 ms=75.8%
+V1 node A: 262 mismatched replies, 26 rounds rejected, last good round 24
+V2 min delay                                 n= 632 median=0.512 mean=0.898 rms=1.416 p95=3.273 worst=5.692 ms  over 5 ms=2.2%
+V2 median                                    n= 632 median=1.006 mean=3.232 rms=6.285 p95=14.049 worst=25.730 ms  over 5 ms=18.0%
+V2 A: 440 valid exchanges, 44 rounds, 0 errors, min RTT 5.100 ms
+V2 B: 440 valid exchanges, 44 rounds, 0 errors, min RTT 5.232 ms
+V2 min delay vs SNTP: RMS lower by 80.7%
+V2 started 46 min after the SNTP run
+jitter: 88 rounds, correlation 0.91, median offset SD / RTT SD 0.46
+
+-- supplied simulator, same seed as sync.py
+sim_skew: recovered 35.46 ppm (true 35)
+sim_twoway: path jitter 0.1 ms -> offset SD 0.07 ms
+sim_twoway: path jitter 1.0 ms -> offset SD 0.72 ms
+sim_twoway: path jitter 5.0 ms -> offset SD 2.66 ms
+sim_twoway: asym=0.002 -> offset 14.0 ms (true 12)
+
+-- asymmetry by phase
++0 ms    shift   0.000 ms  middle half -0.45 to 0.72  A best RTT 6.42 ms (rise 0.0)  n=159
++2 ms    shift   1.392 ms  middle half 0.54 to 1.63  A best RTT 8.39 ms (rise 2.0)  n=54
++10 ms   shift   5.712 ms  middle half 4.72 to 6.33  A best RTT 16.65 ms (rise 10.2)  n=103
++20 ms   shift  10.160 ms  middle half 9.91 to 10.46  A best RTT 26.13 ms (rise 19.7)  n=114
++50 ms   shift  25.204 ms  middle half 24.79 to 25.34  A best RTT 56.40 ms (rise 50.0)  n=114
+removed  shift  -0.051 ms  middle half -0.30 to 0.22  A best RTT 6.10 ms (rise -0.3)  n=109
+edges used in the +50 ms phase               n= 114 median=25.059 mean=24.910 rms=24.913 p95=25.471 worst=25.545 ms  over 5 ms=100.0%
+
+== D. Head to head
+mean self-reported step, v2: A=0.918 B=1.132 ms
+mean self-reported step, med: A=3.070 B=3.445 ms
+mean self-reported step, asym: A=0.418 B=0.439 ms
+
+-- RTT gate, offline replay of logged runs (never run on the boards)
+V2, gate 15 ms, rejects 1+4, no valid time 0 n= 632 median=0.451 mean=0.673 rms=0.909 p95=1.841 worst=3.279 ms  over 5 ms=0.0%
+V2, gate 10 ms, rejects 3+4, no valid time 0 n= 632 median=0.447 mean=0.586 rms=0.720 p95=1.423 worst=1.846 ms  over 5 ms=0.0%
+    longest time on one accepted sync 30 s; rejected A rounds [2, 25, 36], B rounds [8, 15, 26, 29]
+    logged V2 edges over 5 ms that occur on a rejected round: 14 of 14
+V2, gate 8 ms, rejects 5+8, no valid time 0  n= 632 median=0.447 mean=0.589 rms=0.745 p95=1.648 worst=2.475 ms  over 5 ms=0.0%
+V1 until A stopped, as logged                n= 297 median=0.800 mean=2.690 rms=6.391 p95=7.381 worst=27.570 ms  over 5 ms=13.8%
+    gated, no valid time 0                   n= 297 median=0.543 mean=0.749 rms=0.968 p95=1.600 worst=3.138 ms  over 5 ms=0.0%
+    longest time on one accepted sync 76 s
+holdover run, before outage, as logged       n= 172 median=0.436 mean=1.340 rms=2.918 p95=9.458 worst=10.095 ms  over 5 ms=8.1%
+    gated, no valid time 0                   n= 172 median=0.408 mean=0.410 rms=0.505 p95=0.982 worst=1.209 ms  over 5 ms=0.0%
+    longest time on one accepted sync 29 s
+holdover run, after recovery, as logged      n= 113 median=1.100 mean=1.913 rms=2.649 p95=5.078 worst=5.086 ms  over 5 ms=7.1%
+    gated, no valid time 0                   n= 113 median=0.714 mean=0.690 rms=0.837 p95=1.612 worst=1.615 ms  over 5 ms=0.0%
+    longest time on one accepted sync 44 s
+asymmetry run, before delay, as logged       n= 189 median=0.593 mean=0.625 rms=0.797 p95=1.499 worst=1.804 ms  over 5 ms=0.0%
+    gated, no valid time 0                   n= 189 median=0.571 mean=0.522 rms=0.673 p95=1.367 worst=1.502 ms  over 5 ms=0.0%
+    longest time on one accepted sync 30 s
+gate check uses 771 edges; worst gated separation in any segment U = 3.14 ms
+edges with at least one node past the sync-age limit, of 1403 replayed: 221 at 22 s (15.8%), 32 at 45 s (2.3%)
+  ages are exact for the holdover and asymmetry runs; for 929 V1 and V2 edges they are overestimated by about 0.2 s or more
+gate would reject 27 of 27 node A rounds with 10 ms or more injected
+
+== E. Holdover
+longest sync age A=1530 s, B=1515 s
+no-sync span: pulses 163-1685, 1510 clean pairs; skew vs pulse A=17.50 B=18.09; B-A 0.59 ppm; worst separation 0.993 ms
+A gained 44.9 ms on the Pi in 1530 s
+B gained 45.9 ms on the Pi in 1517 s
+B resynchronized 8 edges before A: separation -44.9 ms
+disturbed pulses 1619-1631: shortest interval A=14 B=13 us; worst separation by pulse number 1000.976 ms, by nearest edge 0.966 ms
+
+-- Resync interval
+B − A, free running                                        5.91 ppm  ['1 ms: 169 s', '5 ms: 845 s', '10 ms: 1691 s']
+Node against pulse                                        18.09 ppm  ['1 ms: 55 s', '5 ms: 276 s', '10 ms: 552 s']
+Node against Pi time, fastest run                         41.29 ppm  ['1 ms: 24 s', '5 ms: 121 s', '10 ms: 242 s']
+Two nodes drifting in opposite directions at that rate    82.57 ppm  ['1 ms: 12 s', '5 ms: 60 s', '10 ms: 121 s']
+design model: pair error = U + |r_B*age_B - r_A*age_A|, 0 <= age <= T. U is an empirical allowance (largest gated separation seen), not a bound. Times are rounded down.
+  same sign (these two boards): T = (5 - 3.14) ms / (1 x 41.3 ppm) = 45.1 s, use 45 s; age 15 s -> 3.76 ms, age 22 s -> 4.05 ms, age 30 s -> 4.38 ms, age 45 s -> 5.00 ms
+  opposite signs (untested boards): T = (5 - 3.14) ms / (2 x 41.3 ppm) = 22.5 s, use 22 s; age 15 s -> 4.38 ms, age 22 s -> 4.95 ms, age 30 s -> 5.62 ms, age 45 s -> 6.85 ms
+
+-- Energy (estimate)
+measured: round length 1.98 / 2.08 s (A/B, V2); power-on to IP address 1.8-2.0 s over 12 boots
+assumed: 3.3 V, 100 mA throughout (datasheet Wi-Fi receive, 95-100 mA), 2.0 s per round -> 0.66 J, with 2.0 s reconnect 1.32 J
+  every  15 s: 5760 rounds/day, 3.8 kJ/day, 7.6 kJ/day if it also reconnects
+  every  30 s: 2880 rounds/day, 1.9 kJ/day, 3.8 kJ/day if it also reconnects
+  every  45 s: 1920 rounds/day, 1.3 kJ/day, 2.5 kJ/day if it also reconnects

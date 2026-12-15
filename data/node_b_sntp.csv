@@ -1,0 +1,133 @@
+Executing action: monitor
+Running idf_monitor in directory /Users/keeganhendricksreiss/esp/projects/time_sync_lab
+Executing "/Users/keeganhendricksreiss/.espressif/python_env/idf5.5_py3.12_env/bin/python /Users/keeganhendricksreiss/esp/esp-idf/tools/idf_monitor.py -p /dev/cu.usbserial-4 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /Users/keeganhendricksreiss/esp/projects/time_sync_lab/build/time_sync_lab.elf /Users/keeganhendricksreiss/esp/projects/time_sync_lab/build/bootloader/bootloader.elf -m '/Users/keeganhendricksreiss/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/Users/keeganhendricksreiss/esp/esp-idf/tools/idf.py' '-p' '/dev/cu.usbserial-4'"...
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6384
+load:0x40078000,len:15916
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v5.5.2 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 14 2026 18:10:25[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (75) boot: End of partition table[0m
+[0;32mI (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=19c50h (105552) map[0m
+[0;32mI (122) esp_image: segment 1: paddr=00029c78 vaddr=3ffb0000 size=03f24h ( 16164) load[0m
+[0;32mI (128) esp_image: segment 2: paddr=0002dba4 vaddr=40080000 size=02474h (  9332) load[0m
+[0;32mI (132) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=84a24h (543268) map[0m
+[0;32mI (319) esp_image: segment 4: paddr=000b4a4c vaddr=40082474 size=15ce4h ( 89316) load[0m
+[0;32mI (354) esp_image: segment 5: paddr=000ca738 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (366) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (366) boot: Disabling RNG early entropy source...[0m
+[0;32mI (377) cpu_start: Multicore app[0m
+[0;32mI (385) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (385) cpu_start: Pro cpu start user code[0m
+[0;32mI (385) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (387) app_init: Application information:[0m
+[0;32mI (391) app_init: Project name:     time_sync_lab[0m
+[0;32mI (395) app_init: App version:      1[0m
+[0;32mI (399) app_init: Compile time:     Dec 14 2026 18:10:51[0m
+[0;32mI (404) app_init: ELF file SHA256:  1fa4ffedf...[0m
+[0;32mI (408) app_init: ESP-IDF:          v5.5.2[0m
+[0;32mI (412) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (416) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (420) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (424) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (430) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (435) heap_init: At 3FFB8778 len 00027888 (158 KiB): DRAM[0m
+[0;32mI (440) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (446) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (451) heap_init: At 40098158 len 00007EA8 (31 KiB): IRAM[0m
+[0;32mI (458) spi_flash: detected chip: generic[0m
+[0;32mI (460) spi_flash: flash io: dio[0m
+[0;33mW (463) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;32mI (476) main_task: Started on CPU0[0m
+[0;32mI (486) main_task: Calling app_main()[0m
+[0;32mI (516) wifi:wifi driver task: 3ffc0b4c, prio:23, stack:6656, core=0[0m
+[0;32mI (526) wifi:wifi firmware version: ee91c8c[0m
+[0;32mI (526) wifi:wifi certification version: v7.0[0m
+[0;32mI (526) wifi:config NVS flash: enabled[0m
+[0;32mI (526) wifi:config nano formatting: disabled[0m
+[0;32mI (526) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (536) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (536) wifi:Init management short buffer num: 32[0m
+[0;32mI (546) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (546) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (556) wifi:Init static rx buffer num: 10[0m
+[0;32mI (556) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (566) wifi_init: rx ba win: 6[0m
+[0;32mI (566) wifi_init: accept mbox: 6[0m
+[0;32mI (566) wifi_init: tcpip mbox: 32[0m
+[0;32mI (566) wifi_init: udp mbox: 6[0m
+[0;32mI (576) wifi_init: tcp mbox: 6[0m
+[0;32mI (576) wifi_init: tcp tx win: 5760[0m
+[0;32mI (576) wifi_init: tcp rx win: 5760[0m
+[0;32mI (576) wifi_init: tcp mss: 1440[0m
+[0;32mI (586) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (586) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (596) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (596) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (686) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (706) wifi:mode : sta (b0:cb:d8:7d:46:60)[0m
+[0;32mI (706) wifi:enable tsf[0m
+[0;32mI (706) wifi:Set ps type: 0, coexist: 0[0m
+
+Connecting to Wi-Fi...
+[0;32mI (796) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (796) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (806) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (826) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (866) wifi:connected with PiHotspot, aid = 4, channel 6, BW20, bssid = 06:08:2c:dd:af:13[0m
+[0;32mI (866) wifi:security: WPA2-PSK, phy: bgn, rssi: -46[0m
+[0;32mI (876) wifi:pm start, type: 0[0m
+
+[0;32mI (876) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (896) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2016) esp_netif_handlers: sta ip: 172.20.10.9, mask: 255.255.255.240, gw: 172.20.10.1[0m
+Wi-Fi connected
+SNTP started: 172.20.10.8
+Waiting for pulses on GPIO27...
+Pulse,Local_us,Wall_us,Synced
+[0;32mI (5816) wifi:<ba-add>idx:0 (ifx:0, 06:08:2c:dd:af:13), tid:0, ssn:2, winSize:64[0m
+INITIAL_SYNC,5370022
+1,11003887,1797312388190425,1
+2,12003902,1797312389190440,1
+3,13003922,1797312390190460,1
+4,14003941,1797312391190479,1
+5,15003961,1797312392190499,1
+6,16003981,1797312393190519,1
+7,17004000,1797312394190538,1
+8,18004020,1797312395190558,1
+9,19004039,1797312396190577,1
+10,20004059,1797312397190597,1
+SYNC,20378230,-1207
+11,21004079,1797312398189410,1
+12,22004098,1797312399189429,1
+13,23004118,1797312400189449,1
+14,24004137,1797312401189468,1
+15,25004157,1797312402189488,1
+16,26004176,1797312403189507,1
+17,27004196,1797312404189527,1
+18,28004216,1797312405189547,1
+19,29004235,1797312406189566,1
+20,30004255,1797312407189586,1
+21,31004274,1797312408189605,1
+22,32004294,1797312409189625,1
+23,33004313,1797312410189644,1
+24,34004333,1797312411189664,1
+25,35004352,1797312412189683,1
+SYNC,35376639,-900

@@ -1,0 +1,30 @@
+# Wi-Fi credentials: never commit
+wifi_credentials.h
+*.env
+.env
+
+# ESP-IDF build output (sdkconfig can hold credentials; compiled images do too)
+build/
+build_*/
+sdkconfig
+sdkconfig.old
+managed_components/
+*.bin
+*.elf
+*.map
+
+# New serial captures and importer staging
+captures/
+.import_*/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+~$*
